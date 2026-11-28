@@ -3,282 +3,620 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>University Attendance Management System</title>
+  <title>University Attendance Management System | Academic ERP Portal</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    .hero {
-      background: radial-gradient(circle at top right, #dbeafe 0%, #eff6ff 40%, #ffffff 100%);
-      padding: 60px 20px 80px;
-      text-align: center;
+    /* Top Utility Bar */
+    .utility-bar {
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 7px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+    .utility-bar a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 14px;
+      transition: color 0.15s ease;
+    }
+    .utility-bar a:hover {
+      color: #60a5fa;
+    }
+
+    /* Hero Section */
+    .hero-academic {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      padding: 64px 20px 54px;
       border-bottom: 1px solid var(--border);
     }
-    .hero-badge {
-      display: inline-flex;
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
       align-items: center;
-      gap: 8px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
     }
-    .hero h1 {
-      font-size: 42px;
+    .hero-content h1 {
+      font-size: 38px;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      color: #0f172a;
-      max-width: 820px;
-      margin: 0 auto 16px;
       line-height: 1.2;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
     }
-    .hero h1 span {
-      background: linear-gradient(135deg, #1e40af, #3b82f6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-content h1 span {
+      color: var(--primary);
     }
-    .hero p {
-      font-size: 18px;
+    .hero-content p {
+      font-size: 16.5px;
       color: #475569;
-      max-width: 680px;
-      margin: 0 auto 32px;
+      line-height: 1.6;
+      margin-bottom: 28px;
     }
-    .hero-cta {
+    .hero-actions {
       display: flex;
-      justify-content: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 40px;
+    .hero-card-widget {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
     }
-    .feature-card {
+    .portal-quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .portal-quick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+    .portal-quick-item:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+    .portal-quick-item .item-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .portal-quick-item .item-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Section Headers */
+    .section-title-wrap {
+      text-align: center;
+      max-width: 720px;
+      margin: 50px auto 32px;
+    }
+    .section-title-wrap span.pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .section-title-wrap h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .section-title-wrap p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Modules Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .module-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+    .module-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .module-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+    .module-card h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .module-card p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+      flex: 1;
+    }
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 16px;
+    }
+
+    /* Regulations Matrix */
+    .regulations-box {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 30px;
       box-shadow: var(--shadow-sm);
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
+      margin: 40px 0;
     }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+
+    /* Workflow Steps */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 24px 0 40px;
     }
-    .feature-icon-wrapper {
-      width: 54px;
-      height: 54px;
+    .workflow-step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+    }
+    .workflow-step .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
-    .feature-card h3 {
-      font-size: 19px;
+    .workflow-step h4 {
+      font-size: 15px;
       font-weight: 700;
       color: #0f172a;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
-    .feature-card p {
+    .workflow-step p {
+      font-size: 13px;
       color: var(--text-muted);
-      font-size: 14.5px;
-      line-height: 1.6;
-      flex: 1;
+      line-height: 1.5;
     }
-    .demo-creds-box {
-      margin-top: 16px;
-      padding: 12px;
-      background: #f8fafc;
-      border-radius: var(--radius);
-      font-size: 13px;
-      border: 1px solid var(--border);
-    }
-    .demo-creds-box code {
-      background: #e2e8f0;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: monospace;
-      color: #0f172a;
-      font-weight: 600;
-    }
-    .stats-banner {
-      background: #0f172a;
-      color: white;
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      margin: 60px 0 20px;
+
+    /* FAQ Grid */
+    .faq-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 24px;
-      text-align: center;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
     }
-    .stats-banner .num {
-      font-size: 36px;
-      font-weight: 800;
-      color: #60a5fa;
-      letter-spacing: -0.02em;
+    .faq-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
     }
-    .stats-banner .lbl {
-      font-size: 13px;
-      color: #94a3b8;
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      margin-top: 4px;
+    .faq-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 30px; }
-      .hero p { font-size: 15px; }
-      .stats-banner { padding: 24px; }
+    .faq-item p {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+      }
+      .utility-bar {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Top Navigation -->
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div>
+      <i class="fa-solid fa-university"></i> <strong>Central University Academic ERP</strong> &bull; Academic Year 2025–2026 (Even Semester)
+    </div>
+    <div>
+      <a href="#regulations"><i class="fa-solid fa-scale-balanced"></i> Attendance Regulations</a>
+      <a href="#modules"><i class="fa-solid fa-cubes"></i> Core Modules</a>
+      <a href="#notices"><i class="fa-solid fa-bullhorn"></i> Academic Notices</a>
+      <a href="index1.html"><i class="fa-solid fa-user-lock"></i> Staff & Student Login</a>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
   <header class="navbar">
     <a href="index.html" class="nav-brand">
       <div class="brand-icon">
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
       <div class="brand-text">
-        <h1>UniAttend</h1>
-        <span>Attendance Management System</span>
+        <h1>UniAttend ERP</h1>
+        <span>University Attendance Management System</span>
       </div>
     </a>
     <div class="nav-actions">
-      <a href="index1.html" class="btn btn-outline btn-sm">
-        <i class="fa-solid fa-right-to-bracket"></i> Sign In
-      </a>
+      <a href="#modules" class="btn btn-outline btn-sm" style="display: none; md:inline-flex;">Modules</a>
+      <a href="#regulations" class="btn btn-outline btn-sm">75% Policy</a>
       <a href="index1.html" class="btn btn-primary btn-sm">
-        <i class="fa-solid fa-bolt"></i> Live Demo
+        <i class="fa-solid fa-right-to-bracket"></i> Portal Login
       </a>
     </div>
   </header>
 
-  <!-- Notice Bar -->
-  <div class="notification-banner">
-    <span>📢 <strong>Notice:</strong> Semester Examination begins April 15th. Minimum 75% attendance mandatory.</span>
+  <!-- Live Notice Bar -->
+  <div class="notification-banner" id="notices">
+    <span>📢 <strong>Controller of Examinations (CoE) Notice:</strong> Minimum 75% aggregate attendance mandatory for End-Semester Hall Ticket generation. Verification deadline: March 31.</span>
   </div>
 
   <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-badge">
-      <i class="fa-solid fa-sparkles"></i> Academic Year 2025–2026 Portal
-    </div>
-    <h1>Streamlined <span>University Attendance</span> for Teachers, Students & Parents</h1>
-    <p>A smart, lightweight client-side attendance platform. Mark lectures in one click, monitor live percentages, calculate bunk margins, and receive automatic alerts when attendance dips below 75%.</p>
-    <div class="hero-cta">
-      <a href="index1.html" class="btn btn-primary" style="padding: 12px 28px; font-size: 16px;">
-        <i class="fa-solid fa-arrow-right-to-bracket"></i> Go to Attendance Portal
-      </a>
-      <a href="https://github.com/hemu1196/Attendance-Management-System" target="_blank" class="btn btn-outline" style="padding: 12px 24px; font-size: 16px;">
-        <i class="fa-brands fa-github"></i> Star on GitHub
-      </a>
+  <section class="hero-academic">
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="role-badge" style="margin-bottom: 16px;">
+          <i class="fa-solid fa-shield-halved"></i> Official University Attendance System
+        </span>
+        <h1>Centralized <span>Student Attendance</span> & Academic Compliance Portal</h1>
+        <p>
+          A unified institutional platform engineered for faculty lecture logging, continuous student attendance monitoring, automated 75% UGC compliance verification, and transparent guardian communication across all academic departments.
+        </p>
+        <div class="hero-actions">
+          <a href="index1.html" class="btn btn-primary" style="padding: 12px 26px; font-size: 15px;">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Access Academic Portals
+          </a>
+          <a href="#regulations" class="btn btn-outline" style="padding: 12px 22px; font-size: 15px;">
+            <i class="fa-solid fa-book-bookmark"></i> Review 75% Regulations
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Portal Access Widget -->
+      <div class="hero-card-widget">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+          <div>
+            <h3 style="font-size: 16px; font-weight: 700; color: #0f172a;">Single Sign-On (SSO)</h3>
+            <span style="font-size: 12.5px; color: var(--text-muted);">Select your institutional role to continue</span>
+          </div>
+          <span class="badge badge-safe"><i class="fa-solid fa-circle-check"></i> System Active</span>
+        </div>
+
+        <div class="portal-quick-list">
+          <a href="index1.html" class="portal-quick-item" onclick="sessionStorage.setItem('prefill_role', 'teacher')">
+            <div>
+              <div class="item-title"><i class="fa-solid fa-chalkboard-user" style="color: #2563eb; margin-right: 6px;"></i> Faculty / Teacher Portal</div>
+              <div class="item-desc">Log period roll calls, review section percentages, dispatch warnings</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="font-size: 12px; color: #94a3b8;"></i>
+          </a>
+
+          <a href="index1.html" class="portal-quick-item" onclick="sessionStorage.setItem('prefill_role', 'student')">
+            <div>
+              <div class="item-title"><i class="fa-solid fa-user-graduate" style="color: #059669; margin-right: 6px;"></i> Student Self-Service</div>
+              <div class="item-desc">Check course ratios, exam eligibility, and smart margin calculations</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="font-size: 12px; color: #94a3b8;"></i>
+          </a>
+
+          <a href="index1.html" class="portal-quick-item" onclick="sessionStorage.setItem('prefill_role', 'parent')">
+            <div>
+              <div class="item-title"><i class="fa-solid fa-people-roof" style="color: #d97706; margin-right: 6px;"></i> Guardian / Parent Portal</div>
+              <div class="item-desc">Review ward's attendance heatmap, absence notices, contact faculty</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="font-size: 12px; color: #94a3b8;"></i>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Main Content Features -->
+  <!-- Institutional Metrics Banner -->
+  <section class="main-wrapper" style="margin-top: -24px; margin-bottom: 24px;">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Minimum Statutory Threshold</span>
+          <div class="value" style="color: var(--primary);">75.0%</div>
+          <div class="subtext">UGC & AICTE Academic Mandate</div>
+        </div>
+        <div class="stat-icon blue"><i class="fa-solid fa-scale-balanced"></i></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Period Roll-Call Frequency</span>
+          <div class="value" style="color: var(--success);">Daily</div>
+          <div class="subtext">Real-time faculty session recording</div>
+        </div>
+        <div class="stat-icon green"><i class="fa-solid fa-clipboard-check"></i></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Condonation Review Band</span>
+          <div class="value" style="color: var(--warning);">65%–74%</div>
+          <div class="subtext">Medical & OD verification required</div>
+        </div>
+        <div class="stat-icon amber"><i class="fa-solid fa-notes-medical"></i></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Integrated Notification Gateway</span>
+          <div class="value" style="color: #6366f1;">Automated</div>
+          <div class="subtext">Instant alert on unexcused absences</div>
+        </div>
+        <div class="stat-icon blue" style="background: #e0e7ff; color: #4338ca;"><i class="fa-solid fa-bell"></i></div>
+      </div>
+    </div>
+  </section>
+
   <main class="main-wrapper">
-    <div style="text-align: center; margin-top: 30px;">
-      <h2 style="font-size: 28px; font-weight: 800; color: #0f172a;">Three Tailored Role Dashboards</h2>
-      <p style="color: var(--text-muted); font-size: 15px; margin-top: 6px;">Designed to bring complete transparency between teachers, students, and parents.</p>
+    <!-- Proposed Features & Core Modules Section -->
+    <div class="section-title-wrap" id="modules">
+      <span class="pill">Core Architecture</span>
+      <h2>Key Modules & Proposed Capabilities</h2>
+      <p>A comprehensive institutional framework designed to automate attendance management, ensure regulatory compliance, and eliminate academic disputes.</p>
     </div>
 
-    <div class="feature-grid">
-      <!-- Teacher Card -->
-      <div class="feature-card">
-        <div class="feature-icon-wrapper" style="background: #eff6ff; color: #2563eb;">
+    <div class="modules-grid">
+      <!-- Feature 1 -->
+      <div class="module-card">
+        <div class="module-icon" style="background: #eff6ff; color: #2563eb;">
           <i class="fa-solid fa-chalkboard-user"></i>
         </div>
-        <h3>Teacher Dashboard</h3>
-        <p>Mark subject attendance by date & class, toggle single or batch present/absent with 1-click, export class records to CSV, and trigger instant low attendance warning notifications.</p>
-        <div class="demo-creds-box">
-          <div><strong>Demo User:</strong> <code>teacher1</code></div>
-          <div style="margin-top: 4px;"><strong>Password:</strong> <code>teach123</code></div>
-        </div>
-        <a href="index1.html" onclick="setQuickLogin('teacher')" class="btn btn-primary btn-sm" style="margin-top: 16px;">
-          Open Teacher Portal &rarr;
-        </a>
+        <h3>Period-Wise Digital Roll Call</h3>
+        <p>Faculty members can effortlessly log classroom attendance by course and section. Built-in "All Present" and "All Absent" batch controls accelerate roll call, saving valuable classroom teaching time.</p>
+        <div class="module-badge"><i class="fa-solid fa-circle-check"></i> 1-Click Batch Recording</div>
       </div>
 
-      <!-- Student Card -->
-      <div class="feature-card">
-        <div class="feature-icon-wrapper" style="background: #ecfdf5; color: #059669;">
-          <i class="fa-solid fa-user-graduate"></i>
+      <!-- Feature 2 -->
+      <div class="module-card">
+        <div class="module-icon" style="background: #ecfdf5; color: #059669;">
+          <i class="fa-solid fa-gauge-high"></i>
         </div>
-        <h3>Student Dashboard</h3>
-        <p>Track subject-wise attendance percentages, safe/warning status indicators, and utilize the built-in <strong>Bunk / Margin Calculator</strong> to see exactly how many classes you can skip or must attend.</p>
-        <div class="demo-creds-box">
-          <div><strong>Demo User:</strong> <code>student1</code></div>
-          <div style="margin-top: 4px;"><strong>Password:</strong> <code>stud123</code></div>
-        </div>
-        <a href="index1.html" onclick="setQuickLogin('student')" class="btn btn-success btn-sm" style="margin-top: 16px;">
-          Open Student Portal &rarr;
-        </a>
+        <h3>75% Compliance Engine</h3>
+        <p>Continuous dynamic computation of cumulative lecture percentages. Students falling below 75% are immediately flagged, enabling prompt academic counseling before semester examinations.</p>
+        <div class="module-badge"><i class="fa-solid fa-circle-check"></i> Automatic Shortage Alerts</div>
       </div>
 
-      <!-- Parent Card -->
-      <div class="feature-card">
-        <div class="feature-icon-wrapper" style="background: #fffbeb; color: #d97706;">
-          <i class="fa-solid fa-people-roof"></i>
+      <!-- Feature 3 -->
+      <div class="module-card">
+        <div class="module-icon" style="background: #f5f3ff; color: #7c3aed;">
+          <i class="fa-solid fa-calculator"></i>
         </div>
-        <h3>Parent Dashboard</h3>
-        <p>Check your ward's attendance health score, review the interactive monthly calendar heatmap with daily presence/absence records, and submit direct meeting requests to faculty.</p>
-        <div class="demo-creds-box">
-          <div><strong>Demo User:</strong> <code>parent1</code></div>
-          <div style="margin-top: 4px;"><strong>Password:</strong> <code>parent123</code></div>
+        <h3>Student Margin & Bunk Planner</h3>
+        <p>Provides students with mathematical transparency. If eligible, it calculates how many classes can be safely missed; if in shortage, it determines the exact number of consecutive classes required to recover.</p>
+        <div class="module-badge"><i class="fa-solid fa-circle-check"></i> Predictive Attendance Math</div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="module-card">
+        <div class="module-icon" style="background: #fffbeb; color: #d97706;">
+          <i class="fa-solid fa-calendar-days"></i>
         </div>
-        <a href="index1.html" onclick="setQuickLogin('parent')" class="btn btn-warning btn-sm" style="margin-top: 16px;">
-          Open Parent Portal &rarr;
-        </a>
+        <h3>Monthly Attendance Heatmap</h3>
+        <p>Guardians and students gain access to a monthly visual calendar heatmap. Every date is color-coded with daily lecture presence, absence, holidays, and examination schedules.</p>
+        <div class="module-badge"><i class="fa-solid fa-circle-check"></i> Interactive Daily Visualizer</div>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="module-card">
+        <div class="module-icon" style="background: #fef2f2; color: #dc2626;">
+          <i class="fa-solid fa-paper-plane"></i>
+        </div>
+        <h3>Parent Communication Bridge</h3>
+        <p>Parents receive automated notices upon unexcused lecture absences. Guardians can also submit formal meeting discussion requests to course instructors directly through the portal.</p>
+        <div class="module-badge"><i class="fa-solid fa-circle-check"></i> Direct Faculty Scheduling</div>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="module-card">
+        <div class="module-icon" style="background: #f1f5f9; color: #334155;">
+          <i class="fa-solid fa-file-csv"></i>
+        </div>
+        <h3>Accreditation & CSV Audit Export</h3>
+        <p>Supports institutional audits and accreditation requirements (NAAC, NBA, ABET). Faculty and administrators can export complete course attendance rosters as CSV spreadsheets with one click.</p>
+        <div class="module-badge"><i class="fa-solid fa-circle-check"></i> Audit-Ready Spreadsheets</div>
       </div>
     </div>
 
-    <!-- Quick Stats Metric Banner -->
-    <div class="stats-banner">
-      <div>
-        <div class="num">75%</div>
-        <div class="lbl">Automated Alert Threshold</div>
+    <!-- Attendance Regulations & Condonation Policy Matrix -->
+    <div class="regulations-box" id="regulations">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+        <div>
+          <span class="badge badge-safe" style="margin-bottom: 6px;">Institutional Ordinance</span>
+          <h3 style="font-size: 20px; font-weight: 800; color: #0f172a;">University Attendance Regulations & Condonation Guidelines</h3>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">As per University Academic Handbook & Statutory Guidelines for Undergraduate / Postgraduate Programs.</p>
+        </div>
+        <a href="index1.html" class="btn btn-outline btn-sm">Check My Status &rarr;</a>
       </div>
-      <div>
-        <div class="num">100%</div>
-        <div class="lbl">Client-Side & Offline Ready</div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Attendance Bracket</th>
+              <th>Eligibility Classification</th>
+              <th>Examination Clearance Status</th>
+              <th>Remedial Action Required</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: var(--success); font-size: 15px;">&ge; 75.0%</strong></td>
+              <td><span class="badge badge-safe"><i class="fa-solid fa-check"></i> Normal Standing</span></td>
+              <td>Unconditional Hall Ticket Issued. Full eligibility for End-Semester Examinations.</td>
+              <td>None. Continue regular academic attendance.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--warning); font-size: 15px;">65.0% – 74.9%</strong></td>
+              <td><span class="badge badge-warning"><i class="fa-solid fa-triangle-exclamation"></i> Condonation Category</span></td>
+              <td>Conditional. Requires submission of genuine Medical Certificate or approved University On-Duty (OD).</td>
+              <td>Apply for condonation through Dean's office with supporting documentation prior to cutoff date.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--danger); font-size: 15px;">&lt; 65.0%</strong></td>
+              <td><span class="badge badge-danger"><i class="fa-solid fa-ban"></i> Debarred / Detention</span></td>
+              <td>Disqualified from End-Semester Examinations. Hall ticket withheld.</td>
+              <td>Mandatory course re-registration during subsequent semester or summer session.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div>
-        <div class="num">6+</div>
-        <div class="lbl">Core Engineering Courses</div>
+    </div>
+
+    <!-- Academic Workflow Steps -->
+    <div class="section-title-wrap" style="margin-top: 40px;">
+      <span class="pill">Operational Cycle</span>
+      <h2>How the Attendance Workflow Operates</h2>
+      <p>From classroom roll call to examination hall ticket issuance in five transparent stages.</p>
+    </div>
+
+    <div class="workflow-grid">
+      <div class="workflow-step">
+        <div class="step-num">1</div>
+        <h4>Lecture Conducted</h4>
+        <p>Faculty completes syllabus period according to the departmental timetable.</p>
       </div>
-      <div>
-        <div class="num">1-Click</div>
-        <div class="lbl">CSV Attendance Export</div>
+
+      <div class="workflow-step">
+        <div class="step-num">2</div>
+        <h4>Digital Roll Call</h4>
+        <p>Instructor records single or batch attendance via the Faculty Attendance Portal.</p>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">3</div>
+        <h4>Instant Recalculation</h4>
+        <p>System automatically computes subject ratio, aggregate %, and bunk margin.</p>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">4</div>
+        <h4>Guardian Alerts</h4>
+        <p>Absence alerts and low attendance notices are dispatched to parents and students.</p>
+      </div>
+
+      <div class="workflow-step">
+        <div class="step-num">5</div>
+        <h4>CoE Clearance</h4>
+        <p>Controller of Examinations finalizes student hall tickets based on 75% compliance.</p>
+      </div>
+    </div>
+
+    <!-- Institutional FAQ Section -->
+    <div class="section-title-wrap">
+      <span class="pill">Student & Guardian Guidance</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4><i class="fa-solid fa-circle-question" style="color: var(--primary);"></i> How is the 75% attendance threshold calculated?</h4>
+        <p>The percentage is calculated as: <code>(Total Classes Attended / Total Classes Conducted) &times; 100</code> for each individual registered course, as well as on an aggregate semester basis.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><i class="fa-solid fa-circle-question" style="color: var(--primary);"></i> How do On-Duty (OD) and medical leaves get credited?</h4>
+        <p>Students must submit authorized university event certificates or medical discharge summaries to the Head of Department within 5 working days of resumption.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><i class="fa-solid fa-circle-question" style="color: var(--primary);"></i> How can parents request a meeting with course faculty?</h4>
+        <p>Guardians can log into the Parent Portal, select their ward, and submit a "Request Faculty Discussion" form with their preferred topic and timing.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><i class="fa-solid fa-circle-question" style="color: var(--primary);"></i> How often are attendance percentages updated?</h4>
+        <p>Attendance is updated in real time as soon as the respective course instructor saves the session roll call at the end of each lecture hour.</p>
       </div>
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- University Footer -->
   <footer>
-    <p>&copy; 2025–2026 University Attendance Management System | Designed & Developed by <strong>Hemachandra Pinjala</strong></p>
-    <p style="margin-top: 6px; font-size: 12.5px;">
-      <a href="https://github.com/hemu1196/Attendance-Management-System" target="_blank" style="color: var(--primary); text-decoration: none;">GitHub Repository</a> &bull;
-      <a href="https://hemu1196.github.io/Attendance-Management-System/" target="_blank" style="color: var(--primary); text-decoration: none;">Live GitHub Pages</a>
-    </p>
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px;">
+        <div class="brand-icon" style="width: 32px; height: 32px; font-size: 16px;">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <strong style="color: #0f172a; font-size: 16px;">University Attendance Management System (UniAttend ERP)</strong>
+      </div>
+      <p style="color: var(--text-muted); font-size: 13.5px;">
+        Office of Academic Affairs &bull; Controller of Examinations (CoE) &bull; Student Grievance & Condonation Cell
+      </p>
+      <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: #94a3b8;">
+        &copy; 2025–2026 University Attendance Management System. Designed & Developed by <strong>Hemachandra Pinjala</strong>.
+      </div>
+    </div>
   </footer>
 
   <script src="js/database.js"></script>
-  <script>
-    function setQuickLogin(role) {
-      sessionStorage.setItem('prefill_role', role);
-    }
-  </script>
 </body>
 </html>

@@ -131,7 +131,9 @@
     <!-- Student Profile Hero Card -->
     <div class="profile-banner">
       <div class="profile-info-group">
-        <img id="studentAvatar" src="" alt="Student Profile" class="profile-avatar-lg">
+        <div class="brand-icon" style="width: 58px; height: 58px; font-size: 26px; border: 2px solid rgba(255,255,255,0.4);">
+          <i class="fa-solid fa-user-graduate"></i>
+        </div>
         <div class="profile-details">
           <h2 id="studentFullName">Hemachandra Pinjala</h2>
           <div class="profile-meta">
@@ -282,7 +284,6 @@
       document.getElementById('studentRollNum').textContent = studentData.rollNumber;
       document.getElementById('studentSemester').textContent = studentData.semester;
       document.getElementById('studentSection').textContent = studentData.class.split('-')[1] || 'A';
-      document.getElementById('studentAvatar').src = studentData.avatar;
 
       loadStudentDashboard();
       renderNotifications();

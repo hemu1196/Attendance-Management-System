@@ -14,7 +14,7 @@
     NOTIFICATIONS: 'ams_notifications',
     MEETING_REQUESTS: 'ams_meeting_requests',
     CURRENT_USER: 'ams_current_user',
-    INITIALIZED: 'ams_initialized_v2'
+    INITIALIZED: 'ams_initialized_v3'
   };
 
   const DEFAULT_STUDENTS = [
@@ -27,8 +27,7 @@
       email: "hema.pinjala@university.edu",
       parentName: "Mrs. Lakshmi Pinjala",
       parentMobile: "+91 98765 43211",
-      parentEmail: "lakshmi.pinjala@example.com",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+      parentEmail: "lakshmi.pinjala@example.com"
     },
     {
       rollNumber: "CB.SC.U4CSE20002",
@@ -39,8 +38,7 @@
       email: "aarav.sharma@university.edu",
       parentName: "Mr. Rajesh Sharma",
       parentMobile: "+91 98765 43213",
-      parentEmail: "rajesh.sharma@example.com",
-      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80"
+      parentEmail: "rajesh.sharma@example.com"
     },
     {
       rollNumber: "CB.SC.U4CSE20003",
@@ -51,8 +49,7 @@
       email: "ananya.v@university.edu",
       parentName: "Dr. Sunita Verma",
       parentMobile: "+91 98765 43215",
-      parentEmail: "sunita.verma@example.com",
-      avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
+      parentEmail: "sunita.verma@example.com"
     },
     {
       rollNumber: "CB.SC.U4CSE20004",
@@ -63,8 +60,7 @@
       email: "rohan.k@university.edu",
       parentName: "Mr. Suresh Kulkarni",
       parentMobile: "+91 98765 43217",
-      parentEmail: "suresh.kulkarni@example.com",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+      parentEmail: "suresh.kulkarni@example.com"
     },
     {
       rollNumber: "CB.SC.U4CSE20005",
@@ -75,8 +71,7 @@
       email: "divya.nair@university.edu",
       parentName: "Mrs. Geetha Nair",
       parentMobile: "+91 98765 43219",
-      parentEmail: "geetha.nair@example.com",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+      parentEmail: "geetha.nair@example.com"
     },
     {
       rollNumber: "CB.SC.U4CSE20006",
@@ -87,8 +82,7 @@
       email: "vikram.aditya@university.edu",
       parentName: "Mr. Mohan Aditya",
       parentMobile: "+91 98765 43221",
-      parentEmail: "mohan.aditya@example.com",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+      parentEmail: "mohan.aditya@example.com"
     }
   ];
 

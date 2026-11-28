@@ -151,7 +151,9 @@
           </select>
         </div>
         <div class="ward-card" id="wardInfoBox">
-          <img id="wardAvatar" src="" alt="Ward" class="ward-avatar">
+          <div class="brand-icon" style="background: linear-gradient(135deg, #059669, #10b981); width: 48px; height: 48px; font-size: 20px;">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
           <div style="flex: 1;">
             <div style="font-weight: 700; font-size: 15px;" id="wardName">Hemachandra Pinjala</div>
             <div style="font-size: 12.5px; color: var(--text-muted);" id="wardRollAndClass">CB.SC.U4CSE20001 &bull; CSE-A (Sem VI)</div>
@@ -312,7 +314,6 @@
       // Update ward info card
       document.getElementById('wardName').textContent = currentStudent.name;
       document.getElementById('wardRollAndClass').textContent = `${currentStudent.rollNumber} • ${currentStudent.class} (Sem ${currentStudent.semester})`;
-      document.getElementById('wardAvatar').src = currentStudent.avatar;
 
       // Update guardian info if available
       document.getElementById('parentNameDisplay').textContent = currentStudent.parentName;
