@@ -3,150 +3,367 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Attendance Login</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <title>Sign In - University Attendance Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', sans-serif;
-    }
-
     body {
-      background: linear-gradient(135deg, #d0e7f9, #fff);
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-container {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 30px 20px;
     }
-
-    .card {
-      background-color: #ffffff;
-      padding: 40px;
-      border-radius: 16px;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-      max-width: 420px;
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-width: 460px;
       width: 100%;
+      padding: 36px;
+    }
+    .auth-header {
       text-align: center;
+      margin-bottom: 28px;
     }
-
-    h1 {
-      font-size: 24px;
-      color: #004aad;
-      margin-bottom: 10px;
-    }
-
-    p.subtitle {
-      color: #555;
-      margin-bottom: 25px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 15px;
-      border: 1.8px solid #ccd6dd;
-      border-radius: 8px;
-      font-size: 15px;
-      transition: 0.3s;
-    }
-
-    input:focus, select:focus {
-      border-color: #ff6600;
-      outline: none;
-      box-shadow: 0 0 6px rgba(255, 102, 0, 0.3);
-    }
-
-    button.login-btn {
-      width: 100%;
-      padding: 14px;
-      background-color: #004aad;
+    .auth-logo {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: white;
+      font-size: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
+    }
+    .auth-header h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .auth-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .role-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: var(--radius);
+    }
+    .role-pill {
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
+      background: transparent;
+      padding: 8px 10px;
+      font-size: 13px;
       font-weight: 600;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: background-color 0.3s ease;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-
-    button.login-btn:hover {
-      background-color: #003380;
+    .role-pill.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
     }
-
-    .error-message {
-      color: red;
+    .input-wrapper {
+      position: relative;
+    }
+    .input-wrapper i.prefix-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 15px;
+    }
+    .input-wrapper input {
+      padding-left: 42px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
       font-size: 14px;
-      margin-top: 8px;
     }
-
-    .links {
-      margin-top: 20px;
-      font-size: 14px;
+    .demo-selector-box {
+      margin-top: 24px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
     }
-
-    .links a {
-      color: #004aad;
+    .demo-selector-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .demo-buttons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .demo-fill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .demo-fill-btn:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .demo-fill-btn strong {
+      color: #0f172a;
+    }
+    .demo-fill-btn span {
+      color: var(--text-muted);
+      font-family: monospace;
+      font-size: 11.5px;
+    }
+    .auth-footer-links {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .auth-footer-links a {
+      color: var(--primary);
       text-decoration: none;
       font-weight: 600;
     }
-
-    .links a:hover {
+    .auth-footer-links a:hover {
       text-decoration: underline;
-    }
-
-    @media (max-width: 500px) {
-      .card {
-        padding: 30px 20px;
-      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1> Attendance Login </h1>
-    <p class="subtitle">Access your dashboard</p>
+  <!-- Header -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="brand-text">
+        <h1>UniAttend</h1>
+        <span>Attendance Management System</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn btn-outline btn-sm">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+    </div>
+  </header>
 
-    <form id="loginForm">
-      <input type="text" id="username" placeholder="Username" required>
-      <input type="password" id="password" placeholder="Password" required>
-      <select id="role" required>
-        <option value="">Select Role</option>
-       <!-----<option value="admin">Admin</option>-->
-        <option value="teacher">Teacher</option>
-        <option value="student">Student</option>
-        <option value="parent">Parent</option>
-      </select>
-      <button type="submit" class="login-btn">Login</button>
-      <p id="error-message" class="error-message"></p>
-    </form>
+  <!-- Login Area -->
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h2>Attendance Sign In</h2>
+        <p>Choose your portal role to continue</p>
+      </div>
 
-    <div class="links">
-      <a href="#">Forgot Password?</a> | <a href="#">Need Help?</a>
+      <!-- Role selector pills -->
+      <div class="role-pills">
+        <button type="button" class="role-pill active" onclick="selectRole('teacher')">
+          <i class="fa-solid fa-chalkboard-user"></i> Teacher
+        </button>
+        <button type="button" class="role-pill" onclick="selectRole('student')">
+          <i class="fa-solid fa-user-graduate"></i> Student
+        </button>
+        <button type="button" class="role-pill" onclick="selectRole('parent')">
+          <i class="fa-solid fa-people-roof"></i> Parent
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="username">Username or ID</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user prefix-icon"></i>
+            <input type="text" id="username" placeholder="e.g. teacher1" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label for="password">Password</label>
+            <span style="font-size: 12px; color: var(--primary); cursor: pointer;" onclick="AMS.showToast('Demo passwords are teach123, stud123, parent123', 'info')">Demo Help?</span>
+          </div>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-key prefix-icon"></i>
+            <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password">
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">
+              <i class="fa-solid fa-eye" id="pwdEye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Dashboard
+        </button>
+      </form>
+
+      <!-- 1-Click Autofill Demo Box -->
+      <div class="demo-selector-box">
+        <div class="demo-selector-title">
+          <i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Instant 1-Click Demo Fill
+        </div>
+        <div class="demo-buttons-grid">
+          <button type="button" class="demo-fill-btn" onclick="autoFill('teacher')">
+            <div>
+              <strong>Teacher Portal</strong>
+              <div style="color: var(--text-muted); font-size: 11.5px;">Dr. Ramesh Kumar</div>
+            </div>
+            <span>teacher1 &bull; teach123</span>
+          </button>
+          <button type="button" class="demo-fill-btn" onclick="autoFill('student')">
+            <div>
+              <strong>Student Portal</strong>
+              <div style="color: var(--text-muted); font-size: 11.5px;">Hemachandra Pinjala</div>
+            </div>
+            <span>student1 &bull; stud123</span>
+          </button>
+          <button type="button" class="demo-fill-btn" onclick="autoFill('parent')">
+            <div>
+              <strong>Parent Portal</strong>
+              <div style="color: var(--text-muted); font-size: 11.5px;">Mrs. Lakshmi Pinjala</div>
+            </div>
+            <span>parent1 &bull; parent123</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-footer-links">
+        <a href="index.html">&larr; Back to Home</a> &bull;
+        <a href="https://github.com/hemu1196/Attendance-Management-System" target="_blank">View GitHub Source</a>
+      </div>
     </div>
   </div>
 
+  <footer>
+    <p>&copy; 2025–2026 University Attendance System | Designed by Hemachandra Pinjala</p>
+  </footer>
+
+  <script src="js/database.js"></script>
   <script>
-    document.getElementById("loginForm").addEventListener("submit", function(event) {
-      event.preventDefault();
-      const username = document.getElementById("username").value.trim();
-      const password = document.getElementById("password").value.trim();
-      const role = document.getElementById("role").value;
-      const errorMessage = document.getElementById("error-message");
+    let currentRole = 'teacher';
 
-      const users = {
-        //admin: { username: "admin", password: "admin123", redirect: "admin.html" },
-        teacher: { username: "teacher1", password: "teach123", redirect: "teacher_atten.html" },
-        student: { username: "student1", password: "stud123", redirect: "Students_atten.html" },
-        parent: { username: "parent1", password: "parent123", redirect: "Parent_atten.html" }
-      };
+    const credentials = {
+      teacher: { username: "teacher1", password: "teach123", redirect: "teacher_atten.html", name: "Dr. Ramesh Kumar" },
+      student: { username: "student1", password: "stud123", redirect: "Students_atten.html", name: "Hemachandra Pinjala" },
+      parent: { username: "parent1", password: "parent123", redirect: "Parent_atten.html", name: "Mrs. Lakshmi Pinjala" }
+    };
 
-      if(users[role] && username === users[role].username && password === users[role].password) {
-        window.location.href = users[role].redirect;
+    function selectRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-pill').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.trim().toLowerCase().includes(role)) {
+          btn.classList.add('active');
+        }
+      });
+      document.getElementById('username').placeholder = `e.g. ${credentials[role].username}`;
+    }
+
+    function autoFill(role) {
+      selectRole(role);
+      document.getElementById('username').value = credentials[role].username;
+      document.getElementById('password').value = credentials[role].password;
+      AMS.showToast(`Auto-filled ${role} credentials! Click 'Sign In' to proceed.`, 'info');
+    }
+
+    function togglePasswordVisibility() {
+      const pwd = document.getElementById('password');
+      const eye = document.getElementById('pwdEye');
+      if (pwd.type === 'password') {
+        pwd.type = 'text';
+        eye.classList.remove('fa-eye');
+        eye.classList.add('fa-eye-slash');
       } else {
-        errorMessage.textContent = "Invalid credentials. Please try again.";
+        pwd.type = 'password';
+        eye.classList.remove('fa-eye-slash');
+        eye.classList.add('fa-eye');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('username').value.trim();
+      const passVal = document.getElementById('password').value.trim();
+
+      // Check if credentials match selected role or any role
+      let matchedRole = null;
+      for (const [r, creds] of Object.entries(credentials)) {
+        if (creds.username === userVal && creds.password === passVal) {
+          matchedRole = r;
+          break;
+        }
+      }
+
+      if (matchedRole) {
+        AMS.setCurrentUser({
+          role: matchedRole,
+          username: userVal,
+          displayName: credentials[matchedRole].name
+        });
+        AMS.showToast(`Welcome ${credentials[matchedRole].name}! Redirecting...`, 'success');
+        setTimeout(() => {
+          window.location.href = credentials[matchedRole].redirect;
+        }, 600);
+      } else {
+        AMS.showToast("Invalid username or password. Check demo credentials below.", "danger");
+      }
+    }
+
+    // Check if prefill was requested from index.html
+    window.addEventListener('DOMContentLoaded', () => {
+      const prefill = sessionStorage.getItem('prefill_role');
+      if (prefill && credentials[prefill]) {
+        autoFill(prefill);
+        sessionStorage.removeItem('prefill_role');
       }
     });
   </script>

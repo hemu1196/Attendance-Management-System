@@ -3,280 +3,393 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Attendance Report</title>
+  <title>Student Attendance Portal - UniAttend</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f8ff; }
-    .header {
+    .student-badge {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+    }
+    .profile-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 28px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background-color: #004aad;
-      padding: 15px 20px;
-      color: white;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
     }
-    .header .logo {
+    .profile-info-group {
       display: flex;
       align-items: center;
+      gap: 18px;
     }
-    .header img { width: 50px; height: 50px; margin-right: 10px; }
-    .logout-button {
-      background-color: #ff4444;
-      color: white;
-      padding: 8px 15px;
-      font-size: 14px;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: background-color 0.3s;
+    .profile-avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
-    .logout-button:hover { background-color: #cc0000; }
-    .marquee {
-      font-size: 18px;
-      color: #004aad;
-      font-weight: bold;
-      text-align: center;
-      margin: 10px 0;
-      padding: 5px;
-      background-color: #e6f2ff;
+    .profile-details h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
     }
-    .container {
-      max-width: 1000px;
-      margin: 20px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    }
-    .student-info {
+    .profile-meta {
       display: flex;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      padding: 15px;
-      background-color: #f8f9fa;
-      border-radius: 5px;
+      gap: 16px;
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: #bfdbfe;
+      flex-wrap: wrap;
     }
-    .info-item {
-      flex: 1;
-      padding: 0 10px;
+    .profile-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
-    .info-item strong {
-      display: block;
-      margin-bottom: 5px;
-      color: #004aad;
+    .overall-gauge-box {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    .overall-gauge-box .num {
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
     }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 12px;
-      text-align: left;
+    .overall-gauge-box .lbl {
+      font-size: 12px;
+      color: #dbeafe;
+      margin-top: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
     }
-    th { 
-      background-color: #004aad; 
-      color: white; 
-      position: sticky;
-      top: 0;
+    .bunk-calculator-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 14px;
     }
-    tr:nth-child(even) { background-color: #f2f2f2; }
-    tr:hover { background-color: #e6f7ff; }
-    .low-attendance { color: red; font-weight: bold; }
-    .good-attendance { color: green; font-weight: bold; }
-    .notification-panel {
-      margin: 20px 0;
-      padding: 15px;
-      background-color: #fff3cd;
-      border-left: 5px solid #ffc107;
-      display: none;
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border-light);
     }
-    .notification-panel h3 {
-      margin-top: 0;
-      color: #856404;
-    }
-    .btn {
-      padding: 10px 15px;
-      background-color: #004aad;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    .btn:hover {
-      background-color: #003d7a;
+    .notif-item:last-child {
+      border-bottom: none;
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h4>AMRITA ATTENDANCE SYSTEM</h4>
-    <button class="logout-button" onclick="logout()">Logout</button>
-  </div>
-  <div class="marquee">
-    Welcome to Student Attendance Portal
-  </div>
-  
-  <div class="container">
-    <div class="student-info">
-      <div class="info-item">
-        <strong>Student Name</strong>
-        <span id="studentName">HEM</span>
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
       </div>
-      <div class="info-item">
-        <strong>Roll Number</strong>
-        <span id="studentRoll">CB.SC.U4CSE20001</span>
+      <div class="brand-text">
+        <h1>UniAttend Student</h1>
+        <span>University Attendance System</span>
       </div>
-      <div class="info-item">
-        <strong>Class</strong>
-        <span id="studentClass">CSE-E</span>
+    </a>
+    <div class="nav-actions">
+      <div class="user-profile-summary">
+        <span class="role-badge student-badge">
+          <i class="fa-solid fa-user-graduate"></i> Student Portal
+        </span>
+        <span id="navStudentName" style="color: #334155;">Hemachandra Pinjala</span>
       </div>
-      <div class="info-item">
-        <strong>Semester</strong>
-        <span id="studentSem">II</span>
-      </div>
+      <button class="btn-logout" onclick="AMS.logout()">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+      </button>
     </div>
-    
-    <div class="notification-panel" id="lowAttendanceAlert">
-      <h3>Attendance Alert</h3>
-      <p>Your attendance is below 75% in some courses. Please improve your attendance to avoid detention.</p>
-    </div>
-    
-    <h2>Your Attendance Summary</h2>
-    <table id="attendanceTable">
-      <thead>
-        <tr>
-          <th>Course</th>
-          <th>Present</th>
-          <th>Absent</th>
-          <th>Total Classes</th>
-          <th>Percentage</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-    
-    <div style="margin-top: 20px;">
-      <button class="btn" onclick="loadAttendance()">Refresh Attendance</button>
-    </div>
+  </header>
+
+  <!-- Marquee Notice -->
+  <div class="notification-banner">
+    <span>📢 <strong>Notice:</strong> Semester Examination begins April 15. Ensure minimum 75% attendance to qualify for hall tickets.</span>
   </div>
 
+  <main class="main-wrapper">
+    <!-- Student Profile Hero Card -->
+    <div class="profile-banner">
+      <div class="profile-info-group">
+        <img id="studentAvatar" src="" alt="Student Profile" class="profile-avatar-lg">
+        <div class="profile-details">
+          <h2 id="studentFullName">Hemachandra Pinjala</h2>
+          <div class="profile-meta">
+            <span><i class="fa-solid fa-id-badge"></i> <strong id="studentRollNum">CB.SC.U4CSE20001</strong></span>
+            <span><i class="fa-solid fa-graduation-cap"></i> <span id="studentDept">B.Tech Computer Science</span></span>
+            <span><i class="fa-solid fa-calendar-days"></i> Semester <span id="studentSemester">VI</span> (Sec <span id="studentSection">A</span>)</span>
+          </div>
+        </div>
+      </div>
+      <div class="overall-gauge-box">
+        <div class="num" id="overallPercentage">--%</div>
+        <div class="lbl">Aggregate Attendance</div>
+        <div id="overallStatusBadge" style="margin-top: 6px;"></div>
+      </div>
+    </div>
+
+    <!-- Active Low Attendance Warning Banner -->
+    <div id="lowAttendanceBanner" class="alert-card danger" style="display: none;">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
+      <div style="flex: 1;">
+        <strong>Low Attendance Notice:</strong>
+        <p style="margin-top: 2px;">Your attendance has dropped below 75% in one or more subjects. Review the margin recommendations below and meet your course instructor immediately.</p>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Lectures Attended</span>
+          <div class="value" id="statAttendedCount">0</div>
+          <div class="subtext">Out of total conducted</div>
+        </div>
+        <div class="stat-icon green">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Classes Missed</span>
+          <div class="value" id="statMissedCount" style="color: var(--danger);">0</div>
+          <div class="subtext">Unexcused / Absent lectures</div>
+        </div>
+        <div class="stat-icon red">
+          <i class="fa-solid fa-user-xmark"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Enrolled Courses</span>
+          <div class="value" id="statCoursesCount">6</div>
+          <div class="subtext">Core & Elective subjects</div>
+        </div>
+        <div class="stat-icon blue">
+          <i class="fa-solid fa-book"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="label">Academic Standing</span>
+          <div class="value" id="statStanding">Safe</div>
+          <div class="subtext" id="statStandingSub">Eligible for examinations</div>
+        </div>
+        <div class="stat-icon amber">
+          <i class="fa-solid fa-award"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Attendance Breakdown Card -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <i class="fa-solid fa-list-check" style="color: var(--primary);"></i>
+          <span>Subject-Wise Attendance & Margin Analysis</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="loadStudentDashboard()">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table id="studentAttendanceTable">
+          <thead>
+            <tr>
+              <th>Course Code & Title</th>
+              <th>Faculty</th>
+              <th>Present / Total</th>
+              <th>Percentage</th>
+              <th>Progress</th>
+              <th>Status</th>
+              <th>Bunk / Attendance Margin</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Smart Bunk Calculator Explanation Box -->
+      <div class="bunk-calculator-box">
+        <div style="font-weight: 700; font-size: 14px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-calculator" style="color: #6366f1;"></i>
+          <span>Smart 75% Attendance Planner</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+          The university requires a strict <strong>75% minimum attendance</strong> to be eligible for end-semester exams. The <em>Margin</em> column calculates mathematically how many classes you can afford to skip safely, or precisely how many upcoming lectures you must attend consecutively to recover from a shortage.
+        </p>
+      </div>
+    </div>
+
+    <!-- Notifications & Direct Alerts Panel -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <i class="fa-solid fa-bell" style="color: #f59e0b;"></i>
+          <span>Attendance Notices & Alerts</span>
+        </div>
+        <span class="badge" id="notifBadgeCount" style="background: #fef3c7; color: #b45309;">0 Unread</span>
+      </div>
+
+      <div id="notificationsContainer">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025–2026 University Attendance Management System | Student Module</p>
+  </footer>
+
+  <script src="js/database.js"></script>
   <script>
-    // Student data
-    const student = {
-      rollNumber: "CB.SC.U4CSE20001",
-      name: "John Doe",
-      mobile: "9876543210",
-      parentMobile: "9876543211",
-      class: "CSE-A",
-      semester: "IV"
-    };
-    
-    // Set student info
-    document.getElementById('studentName').textContent = student.name;
-    document.getElementById('studentRoll').textContent = student.rollNumber;
-    document.getElementById('studentClass').textContent = student.class;
-    document.getElementById('studentSem').textContent = student.semester;
-    
-    // Load attendance data
-    function loadAttendance() {
-      const attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || [];
-      const tableBody = document.querySelector("#attendanceTable tbody");
-      tableBody.innerHTML = "";
+    const currentRoll = "CB.SC.U4CSE20001"; // Target demo student
+    let studentData = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const students = AMS.getStudents();
+      studentData = students.find(s => s.rollNumber === currentRoll) || students[0];
+
+      // Populate student details
+      document.getElementById('studentFullName').textContent = studentData.name;
+      document.getElementById('navStudentName').textContent = studentData.name;
+      document.getElementById('studentRollNum').textContent = studentData.rollNumber;
+      document.getElementById('studentSemester').textContent = studentData.semester;
+      document.getElementById('studentSection').textContent = studentData.class.split('-')[1] || 'A';
+      document.getElementById('studentAvatar').src = studentData.avatar;
+
+      loadStudentDashboard();
+      renderNotifications();
+    });
+
+    function loadStudentDashboard() {
+      const summary = AMS.getStudentAttendanceSummary(studentData.rollNumber);
       
-      // Get all courses for this student
-      const courses = [...new Set(attendanceData
-        .filter(a => a.rollNumber === student.rollNumber)
-        .map(a => a.course)
-      )];
-      
-      let hasLowAttendance = false;
-      const totalDays = 50; // Total days in semester
-      const threshold = 0.75; // 75% threshold
-      
-      if (courses.length === 0) {
-        tableBody.innerHTML = `
-          <tr>
-            <td colspan="6" style="text-align: center;">No attendance records found</td>
-          </tr>
+      // Update overall percentage
+      document.getElementById('overallPercentage').textContent = `${summary.overallPercentage}%`;
+      document.getElementById('statAttendedCount').textContent = summary.totalPresent;
+      document.getElementById('statMissedCount').textContent = summary.totalClasses - summary.totalPresent;
+      document.getElementById('statCoursesCount').textContent = summary.courses.length;
+
+      const badgeDiv = document.getElementById('overallStatusBadge');
+      if (summary.overallPercentage >= 75) {
+        badgeDiv.innerHTML = `<span class="badge badge-safe"><i class="fa-solid fa-check"></i> Examination Eligible</span>`;
+        document.getElementById('statStanding').textContent = "Eligible";
+        document.getElementById('statStanding').style.color = "var(--success)";
+        document.getElementById('statStandingSub').textContent = "Satisfies 75% criteria";
+      } else {
+        badgeDiv.innerHTML = `<span class="badge badge-danger"><i class="fa-solid fa-triangle-exclamation"></i> At-Risk Shortage</span>`;
+        document.getElementById('statStanding').textContent = "Shortage";
+        document.getElementById('statStanding').style.color = "var(--danger)";
+        document.getElementById('statStandingSub').textContent = "Below 75% required";
+      }
+
+      // Show/hide low attendance banner
+      document.getElementById('lowAttendanceBanner').style.display = summary.hasLowAttendance ? 'flex' : 'none';
+
+      // Render table
+      const tbody = document.getElementById('studentTableBody');
+      tbody.innerHTML = '';
+
+      summary.courses.forEach(c => {
+        let barColor = 'green';
+        let statusBadge = '<span class="badge badge-safe"><i class="fa-solid fa-check"></i> Safe</span>';
+        let marginClass = 'badge badge-safe';
+
+        if (c.percentage < 75) {
+          barColor = 'red';
+          statusBadge = '<span class="badge badge-danger"><i class="fa-solid fa-triangle-exclamation"></i> Shortage</span>';
+          marginClass = 'badge badge-danger';
+        } else if (c.percentage <= 78) {
+          barColor = 'amber';
+          statusBadge = '<span class="badge badge-warning"><i class="fa-solid fa-bell"></i> Near Edge</span>';
+          marginClass = 'badge badge-warning';
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong>${c.courseCode}</strong> &bull; ${c.course}
+            <div style="font-size: 11.5px; color: var(--text-muted);">${c.credits} Credits</div>
+          </td>
+          <td style="font-size: 13px;">${c.faculty}</td>
+          <td><strong>${c.present}</strong> / ${c.total}</td>
+          <td>
+            <span style="font-weight: 700; color: ${c.percentage < 75 ? 'var(--danger)' : 'var(--success)'}; font-size: 15px;">
+              ${c.percentage}%
+            </span>
+          </td>
+          <td style="min-width: 120px;">
+            <div class="progress-container">
+              <div class="progress-bar ${barColor}" style="width: ${c.percentage}%;"></div>
+            </div>
+          </td>
+          <td>${statusBadge}</td>
+          <td>
+            <span class="${marginClass}">
+              ${c.marginText}
+            </span>
+          </td>
         `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderNotifications() {
+      const notifs = AMS.getNotifications(studentData.rollNumber);
+      const container = document.getElementById('notificationsContainer');
+      document.getElementById('notifBadgeCount').textContent = `${notifs.length} Notices`;
+
+      if (notifs.length === 0) {
+        container.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-muted);">No active notifications at this time.</div>`;
         return;
       }
-      
-      courses.forEach(course => {
-        const courseAttendance = attendanceData.filter(a => 
-          a.rollNumber === student.rollNumber && a.course === course
-        );
-        
-        const presentCount = courseAttendance.filter(a => a.status === 'Present').length;
-        const absentCount = courseAttendance.filter(a => a.status === 'Absent').length;
-        const totalClasses = courseAttendance.length;
-        const percentage = totalClasses > 0 ? (presentCount / totalClasses) : 0;
-        
-        // Check if attendance is low
-        if (percentage < threshold) {
-          hasLowAttendance = true;
-        }
-        
-        tableBody.innerHTML += `
-          <tr>
-            <td>${course}</td>
-            <td>${presentCount}</td>
-            <td>${absentCount}</td>
-            <td>${totalClasses}</td>
-            <td class="${percentage < threshold ? 'low-attendance' : 'good-attendance'}">
-              ${Math.round(percentage * 100)}%
-            </td>
-            <td>
-              ${percentage < threshold ? 
-                '<span class="low-attendance">Low Attendance</span>' : 
-                '<span class="good-attendance">Good</span>'
-              }
-            </td>
-          </tr>
+
+      container.innerHTML = notifs.map(n => {
+        let icon = '<i class="fa-solid fa-bell" style="color: #f59e0b;"></i>';
+        if (n.type === 'danger') icon = '<i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i>';
+        if (n.type === 'info') icon = '<i class="fa-solid fa-circle-info" style="color: var(--primary);"></i>';
+
+        return `
+          <div class="notif-item">
+            <div style="font-size: 18px; margin-top: 2px;">${icon}</div>
+            <div style="flex: 1;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 14px; color: #0f172a;">${n.title}</strong>
+                <span style="font-size: 12px; color: var(--text-muted);">${n.date}</span>
+              </div>
+              <p style="font-size: 13px; color: #475569; margin-top: 4px; line-height: 1.5;">${n.message}</p>
+            </div>
+          </div>
         `;
-      });
-      
-      // Show low attendance alert if needed
-      if (hasLowAttendance) {
-        document.getElementById('lowAttendanceAlert').style.display = 'block';
-      } else {
-        document.getElementById('lowAttendanceAlert').style.display = 'none';
-      }
+      }).join('');
     }
-    
-    // Check for new notifications (simulated)
-    function checkNotifications() {
-      // In a real app, this would check with the server
-      const attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || [];
-      
-      // Check if marked absent today
-      const today = new Date().toISOString().split('T')[0];
-      const absentToday = attendanceData.some(a => 
-        a.rollNumber === student.rollNumber && 
-        a.status === 'Absent' && 
-        a.date === today
-      );
-      
-      if (absentToday) {
-        alert(`You were marked absent today. Please check with your faculty if this is incorrect.`);
-      }
-    }
-    
-    function logout() {
-      // In a real app, this would redirect to login page
-      alert('Logging out...');
-      window.location.href = 'index.html';
-    }
-    
-    // Load attendance when page loads
-    window.onload = function() {
-      loadAttendance();
-      checkNotifications();
-    };
   </script>
 </body>
 </html>

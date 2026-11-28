@@ -3,477 +3,504 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parent Attendance Portal</title>
+  <title>Parent Portal - UniAttend</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f8ff; }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: #004aad;
-      padding: 15px 20px;
-      color: white;
+    .parent-badge {
+      background: #fffbeb;
+      color: #d97706;
+      border: 1px solid #fde68a;
     }
-    .header .logo {
-      display: flex;
-      align-items: center;
-    }
-    .header img { width: 50px; height: 50px; margin-right: 10px; }
-    .logout-button {
-      background-color: #ff4444;
-      color: white;
-      padding: 8px 15px;
-      font-size: 14px;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: background-color 0.3s;
-    }
-    .logout-button:hover { background-color: #cc0000; }
-    .marquee {
-      font-size: 18px;
-      color: #004aad;
-      font-weight: bold;
-      text-align: center;
-      margin: 10px 0;
-      padding: 5px;
-      background-color: #e6f2ff;
-    }
-    .container {
-      max-width: 1000px;
-      margin: 20px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 8px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    }
-    .parent-info {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      padding: 15px;
-      background-color: #f8f9fa;
-      border-radius: 5px;
-    }
-    .info-item {
-      flex: 1;
-      padding: 0 10px;
-    }
-    .info-item strong {
-      display: block;
-      margin-bottom: 5px;
-      color: #004aad;
-    }
-    .student-select {
-      margin: 20px 0;
-      padding: 15px;
-      background-color: #e6f2ff;
-      border-radius: 5px;
-    }
-    select, button {
-      padding: 10px;
-      width: 100%;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      font-size: 15px;
-      box-sizing: border-box;
-      margin: 5px 0;
-    }
-    button {
-      background-color: #004aad;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    button:hover { background-color: #003d7a; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
-    }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 12px;
-      text-align: left;
-    }
-    th { 
-      background-color: #004aad; 
-      color: white; 
-      position: sticky;
-      top: 0;
-    }
-    tr:nth-child(even) { background-color: #f2f2f2; }
-    tr:hover { background-color: #e6f7ff; }
-    .low-attendance { color: red; font-weight: bold; }
-    .good-attendance { color: green; font-weight: bold; }
-    .notification-panel {
-      margin: 20px 0;
-      padding: 15px;
-      background-color: #fff3cd;
-      border-left: 5px solid #ffc107;
-      display: none;
-    }
-    .notification-panel h3 {
-      margin-top: 0;
-      color: #856404;
-    }
-    .alert-panel {
-      margin: 20px 0;
-      padding: 15px;
-      background-color: #f8d7da;
-      border-left: 5px solid #dc3545;
-      display: none;
-    }
-    .alert-panel h3 {
-      margin-top: 0;
-      color: #721c24;
-    }
-    .calendar {
+    .parent-overview-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin: 20px 0;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      box-shadow: var(--shadow-sm);
     }
-    .calendar-header {
-      background-color: #004aad;
-      color: white;
-      text-align: center;
-      padding: 5px;
-      font-weight: bold;
+    .ward-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
-    .calendar-day {
-      border: 1px solid #ddd;
-      padding: 5px;
-      min-height: 60px;
+    .ward-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-border);
     }
-    .present {
-      background-color: #d4edda;
+    .calendar-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
     }
-    .absent {
-      background-color: #f8d7da;
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .holiday {
-      background-color: #fff3cd;
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
     }
-    .current-day {
-      border: 2px solid #004aad;
-    }
-    .day-number {
-      font-weight: bold;
-      margin-bottom: 3px;
-    }
-    .attendance-status {
-      font-size: 12px;
+    @media (max-width: 768px) {
+      .parent-overview-card {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h4>AMRITA ATTENDANCE SYSTEM</h4>
-    <pre>                                                        </pre>
-    <button class="logout-button" onclick="logout()">Logout</button>
+  <!-- Header -->
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="brand-text">
+        <h1>UniAttend Guardian</h1>
+        <span>University Attendance System</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <div class="user-profile-summary">
+        <span class="role-badge parent-badge">
+          <i class="fa-solid fa-people-roof"></i> Parent Portal
+        </span>
+        <span id="navParentName" style="color: #334155;">Mrs. Lakshmi Pinjala</span>
+      </div>
+      <button class="btn-logout" onclick="AMS.logout()">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- Marquee Notice -->
+  <div class="notification-banner">
+    <span>📢 <strong>Parent Advisory:</strong> Semester exams begin on April 15. Real-time SMS alerts are triggered when attendance dips below 75%.</span>
   </div>
-  
-  <div class="marquee">
-    Welcome to Parent Attendance Monitoring System
-  </div>
-  
-  <div class="container">
-    <div class="parent-info">
-      <div class="info-item">
-        <strong>Parent Name</strong>
-        <span id="parentName">Mrs. Jane Doe</span>
+
+  <main class="main-wrapper">
+    <!-- Page Title -->
+    <div class="page-header">
+      <div class="page-title">
+        <h2>Ward Attendance Monitoring & Alerts</h2>
+        <p>Real-time attendance tracking, absence logs, and direct faculty communication.</p>
       </div>
-      <div class="info-item">
-        <strong>Mobile Number</strong>
-        <span id="parentMobile">9876543211</span>
-      </div>
-      <div class="info-item">
-        <strong>Email</strong>
-        <span id="parentEmail">parent@example.com</span>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-primary btn-sm" onclick="openMeetingModal()">
+          <i class="fa-solid fa-calendar-plus"></i> Request Faculty Meeting
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="acknowledgeAlerts()">
+          <i class="fa-solid fa-check"></i> Acknowledge Alerts
+        </button>
       </div>
     </div>
-    
-    <div class="student-select">
-      <h3>Select Student</h3>
-      <select id="studentSelect">
-        <option value="">-- Select Student --</option>
-                
-      </select>
-      <button onclick="loadStudentData()">Load Attendance</button>
+
+    <!-- Alert Notices if Low or Absent Today -->
+    <div id="parentLowAlert" class="alert-card danger" style="display: none;">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size: 20px;"></i>
+      <div style="flex: 1;">
+        <strong>Low Attendance Warning:</strong>
+        <p style="margin-top: 2px;">Your ward's attendance has dropped below 75% in some subjects. They are at risk of exam detention unless attendance improves.</p>
+      </div>
     </div>
-    
-    <div class="notification-panel" id="lowAttendanceAlert">
-      <h3>Attendance Alert</h3>
-      <p>Your child's attendance is below 75% in some courses. Please ensure they attend classes regularly.</p>
+
+    <div id="parentAbsentTodayAlert" class="alert-card warning" style="display: none;">
+      <i class="fa-solid fa-bell" style="font-size: 20px;"></i>
+      <div style="flex: 1;">
+        <strong>Today's Absence Notification:</strong>
+        <p style="margin-top: 2px;">Your ward was marked absent in classes today. Please verify with them or contact the department faculty.</p>
+      </div>
     </div>
-    
-    <div class="alert-panel" id="absentTodayAlert">
-      <h3>Today's Absence Notice</h3>
-      <p>Your child was marked absent today. Please verify with them if this is correct.</p>
-    </div>
-    
-    <div id="studentDetails" style="display: none;">
-      <div class="student-info">
-        <div class="info-item">
-          <strong>Student Name</strong>
-          <span id="studentName">-</span>
-        </div>
-        <div class="info-item">
-          <strong>Roll Number</strong>
-          <span id="studentRoll">-</span>
-        </div>
-        <div class="info-item">
-          <strong>Class</strong>
-          <span id="studentClass">-</span>
-        </div>
-        <div class="info-item">
-          <strong>Semester</strong>
-          <span id="studentSem">-</span>
+
+    <!-- Parent & Ward Selector Overview Card -->
+    <div class="parent-overview-card">
+      <div>
+        <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">
+          <i class="fa-solid fa-id-card-clip" style="color: var(--primary);"></i> Guardian Information
+        </h3>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px;">
+          <div><span style="color: var(--text-muted); width: 120px; display: inline-block;">Guardian Name:</span> <strong id="parentNameDisplay">Mrs. Lakshmi Pinjala</strong></div>
+          <div><span style="color: var(--text-muted); width: 120px; display: inline-block;">Mobile Phone:</span> <span id="parentMobileDisplay">+91 98765 43211</span></div>
+          <div><span style="color: var(--text-muted); width: 120px; display: inline-block;">Email Address:</span> <span id="parentEmailDisplay">lakshmi.pinjala@example.com</span></div>
+          <div><span style="color: var(--text-muted); width: 120px; display: inline-block;">Alert Service:</span> <span class="badge badge-safe"><i class="fa-solid fa-bolt"></i> SMS & Portal Active</span></div>
         </div>
       </div>
-      
-      <h2>Attendance Summary</h2>
-      <table id="attendanceTable">
-        <thead>
-          <tr>
-            <th>Course</th>
-            <th>Present</th>
-            <th>Absent</th>
-            <th>Total Classes</th>
-            <th>Percentage</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      
-      <h2>Monthly Attendance Calendar</h2>
-      <div class="calendar" id="attendanceCalendar"></div>
-      
-      <div style="margin-top: 20px;">
-        <button onclick="requestMeeting()">Request Meeting with Faculty</button>
-        <button onclick="acknowledgeAlerts()" style="background-color: #28a745;">Acknowledge Alerts</button>
+
+      <div>
+        <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">
+          <i class="fa-solid fa-user-graduate" style="color: var(--success);"></i> Select Ward / Student
+        </h3>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <select id="wardSelect" onchange="onWardChanged()">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+        <div class="ward-card" id="wardInfoBox">
+          <img id="wardAvatar" src="" alt="Ward" class="ward-avatar">
+          <div style="flex: 1;">
+            <div style="font-weight: 700; font-size: 15px;" id="wardName">Hemachandra Pinjala</div>
+            <div style="font-size: 12.5px; color: var(--text-muted);" id="wardRollAndClass">CB.SC.U4CSE20001 &bull; CSE-A (Sem VI)</div>
+            <div style="margin-top: 6px;" id="wardAggregateBadge"></div>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <!-- Ward Attendance Summary Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <i class="fa-solid fa-table-list" style="color: var(--primary);"></i>
+          <span>Academic Attendance Breakdown</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="loadWardData()">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Course Subject</th>
+              <th>Faculty Instructor</th>
+              <th>Present / Total</th>
+              <th>Percentage</th>
+              <th>Threshold Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="parentAttendanceBody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Monthly Attendance Calendar Heatmap -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <i class="fa-regular fa-calendar-days" style="color: var(--primary);"></i>
+          <span id="calendarTitle">Monthly Attendance Calendar</span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-outline btn-sm" onclick="changeMonth(-1)">&larr; Prev</button>
+          <button class="btn btn-outline btn-sm" onclick="changeMonth(1)">Next &rarr;</button>
+        </div>
+      </div>
+
+      <div class="calendar-grid" id="parentCalendarGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="calendar-legend">
+        <div class="legend-item">
+          <div class="legend-color" style="background: #f0fdf4; border: 1px solid #bbf7d0;"></div>
+          <span>Present in lectures</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #fef2f2; border: 1px solid #fecaca;"></div>
+          <span>Absent</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #f8fafc; border: 1px solid #e2e8f0;"></div>
+          <span>Weekend / Holiday</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #f0f7ff; border: 2px solid var(--primary);"></div>
+          <span>Today</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Faculty Meeting Request Modal -->
+  <div class="modal-overlay" id="meetingModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-handshake" style="color: var(--primary);"></i> Request Faculty Discussion</h3>
+        <button class="modal-close" onclick="closeMeetingModal()">&times;</button>
+      </div>
+      <form onsubmit="submitMeetingRequest(event)">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="meetCourse">Course / Faculty</label>
+          <select id="meetCourse" required>
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="meetReason">Reason for Meeting / Discussion</label>
+          <select id="meetReason" required>
+            <option value="Attendance Shortage & Recovery Plan">Attendance Shortage & Recovery Plan</option>
+            <option value="Medical Leave / Absence Clarification">Medical Leave / Absence Clarification</option>
+            <option value="Academic Performance & Progress Review">Academic Performance & Progress Review</option>
+            <option value="General Faculty Discussion">General Faculty Discussion</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="meetNotes">Additional Notes / Preferred Time</label>
+          <textarea id="meetNotes" rows="3" placeholder="e.g. Available weekdays after 3:30 PM..."></textarea>
+        </div>
+
+        <div class="modal-footer" style="margin-top: 0;">
+          <button type="button" class="btn btn-outline" onclick="closeMeetingModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Submit Request
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
+  <footer>
+    <p>&copy; 2025–2026 University Attendance Management System | Parent Module</p>
+  </footer>
+
+  <script src="js/database.js"></script>
   <script>
-    // Parent data
-    const parent = {
-      name: "Mrs. Jane Doe",
-      mobile: "9876543211",
-      email: "parent@example.com",
-      students: [
-  {
-    rollNumber: "CB.SC.U4CSE20001",
-    name: "HEM",
-    mobile: "9876543210",
-    class: "CSE-E",
-    semester: "II"
-  }
-]
-    };
-    
-    // Set parent info
-    document.getElementById('parentName').textContent = parent.name;
-    document.getElementById('parentMobile').textContent = parent.mobile;
-    document.getElementById('parentEmail').textContent = parent.email;
-    
-    // Populate student dropdown
-    const studentSelect = document.getElementById('studentSelect');
-    parent.students.forEach(student => {
-      const option = document.createElement('option');
-      option.value = student.rollNumber;
-      option.textContent = `${student.name} (${student.class})`;
-      studentSelect.appendChild(option);
+    let currentStudent = null;
+    let students = [];
+    let currentCalDate = new Date();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      students = AMS.getStudents();
+      const wardSelect = document.getElementById('wardSelect');
+      wardSelect.innerHTML = '';
+
+      students.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = s.rollNumber;
+        opt.textContent = `${s.name} (${s.rollNumber} - ${s.class})`;
+        if (idx === 0) opt.selected = true;
+        wardSelect.appendChild(opt);
+      });
+
+      // Populate courses in meeting modal
+      const meetCourseSelect = document.getElementById('meetCourse');
+      AMS.getCourses().forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = `${c.name} (${c.faculty})`;
+        opt.textContent = `${c.name} - ${c.faculty}`;
+        meetCourseSelect.appendChild(opt);
+      });
+
+      onWardChanged();
     });
-    
-    // Load student data when selected
-    function loadStudentData() {
-      const rollNumber = studentSelect.value;
-      if (!rollNumber) {
-        alert('Please select a student');
-        return;
-      }
-      
-      const student = parent.students.find(s => s.rollNumber === rollNumber);
-      if (!student) return;
-      
-      // Display student info
-      document.getElementById('studentName').textContent = student.name;
-      document.getElementById('studentRoll').textContent = student.rollNumber;
-      document.getElementById('studentClass').textContent = student.class;
-      document.getElementById('studentSem').textContent = student.semester;
-      
-      document.getElementById('studentDetails').style.display = 'block';
-      loadAttendanceData(student);
-      generateCalendar(student);
-      checkAlerts(student);
+
+    function onWardChanged() {
+      const roll = document.getElementById('wardSelect').value;
+      currentStudent = students.find(s => s.rollNumber === roll) || students[0];
+
+      // Update ward info card
+      document.getElementById('wardName').textContent = currentStudent.name;
+      document.getElementById('wardRollAndClass').textContent = `${currentStudent.rollNumber} • ${currentStudent.class} (Sem ${currentStudent.semester})`;
+      document.getElementById('wardAvatar').src = currentStudent.avatar;
+
+      // Update guardian info if available
+      document.getElementById('parentNameDisplay').textContent = currentStudent.parentName;
+      document.getElementById('navParentName').textContent = currentStudent.parentName;
+      document.getElementById('parentMobileDisplay').textContent = currentStudent.parentMobile;
+      document.getElementById('parentEmailDisplay').textContent = currentStudent.parentEmail;
+
+      loadWardData();
+      renderCalendar();
+      checkAbsenceToday();
     }
-    
-    // Load attendance data
-    function loadAttendanceData(student) {
-      const attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || [];
-      const tableBody = document.querySelector("#attendanceTable tbody");
-      tableBody.innerHTML = "";
+
+    function loadWardData() {
+      const summary = AMS.getStudentAttendanceSummary(currentStudent.rollNumber);
       
-      // Get all courses for this student
-      const courses = [...new Set(attendanceData
-        .filter(a => a.rollNumber === student.rollNumber)
-        .map(a => a.course)
-      )];
-      
-      if (courses.length === 0) {
-        tableBody.innerHTML = `
-          <tr>
-            <td colspan="6" style="text-align: center;">No attendance records found</td>
-          </tr>
-        `;
-        return;
+      const badgeDiv = document.getElementById('wardAggregateBadge');
+      if (summary.overallPercentage >= 75) {
+        badgeDiv.innerHTML = `<span class="badge badge-safe">${summary.overallPercentage}% Aggregate &bull; Examination Eligible</span>`;
+      } else {
+        badgeDiv.innerHTML = `<span class="badge badge-danger">${summary.overallPercentage}% Aggregate &bull; Shortage Notice</span>`;
       }
-      
-      let hasLowAttendance = false;
-      const threshold = 0.75; // 75% threshold
-      
-      courses.forEach(course => {
-        const courseAttendance = attendanceData.filter(a => 
-          a.rollNumber === student.rollNumber && a.course === course
-        );
-        
-        const presentCount = courseAttendance.filter(a => a.status === 'Present').length;
-        const absentCount = courseAttendance.filter(a => a.status === 'Absent').length;
-        const totalClasses = courseAttendance.length;
-        const percentage = totalClasses > 0 ? (presentCount / totalClasses) : 0;
-        
-        if (percentage < threshold) {
-          hasLowAttendance = true;
-        }
-        
-        tableBody.innerHTML += `
-          <tr>
-            <td>${course}</td>
-            <td>${presentCount}</td>
-            <td>${absentCount}</td>
-            <td>${totalClasses}</td>
-            <td class="${percentage < threshold ? 'low-attendance' : 'good-attendance'}">
-              ${Math.round(percentage * 100)}%
-            </td>
-            <td>
-              ${percentage < threshold ? 
-                '<span class="low-attendance">Low Attendance</span>' : 
-                '<span class="good-attendance">Good</span>'
-              }
-            </td>
-          </tr>
+
+      document.getElementById('parentLowAlert').style.display = summary.hasLowAttendance ? 'flex' : 'none';
+
+      const tbody = document.getElementById('parentAttendanceBody');
+      tbody.innerHTML = '';
+
+      summary.courses.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${c.course}</strong> (${c.courseCode})</td>
+          <td>${c.faculty}</td>
+          <td>${c.present} / ${c.total}</td>
+          <td>
+            <span style="font-weight: 700; color: ${c.percentage < 75 ? 'var(--danger)' : 'var(--success)'};">
+              ${c.percentage}%
+            </span>
+          </td>
+          <td>
+            ${c.percentage < 75 
+              ? '<span class="badge badge-danger"><i class="fa-solid fa-triangle-exclamation"></i> Below 75%</span>'
+              : '<span class="badge badge-safe"><i class="fa-solid fa-circle-check"></i> Good Standing</span>'
+            }
+          </td>
+          <td style="font-size: 13px; color: var(--text-muted);">${c.marginText}</td>
         `;
+        tbody.appendChild(tr);
       });
-      
-      // Show low attendance alert if needed
-      document.getElementById('lowAttendanceAlert').style.display = hasLowAttendance ? 'block' : 'none';
     }
-    
-    // Generate attendance calendar
-    function generateCalendar(student) {
-      const attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || [];
-      const calendar = document.getElementById('attendanceCalendar');
-      calendar.innerHTML = "";
-      
-      // Add calendar headers
-      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      days.forEach(day => {
-        calendar.innerHTML += `<div class="calendar-header">${day}</div>`;
-      });
-      
-      // Get current month and year
-      const now = new Date();
-      const currentMonth = now.getMonth();
-      const currentYear = now.getFullYear();
-      const currentDay = now.getDate();
-      
-      // Get first day of month and total days
-      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      
-      // Add empty cells for days before first day of month
-      for (let i = 0; i < firstDay; i++) {
-        calendar.innerHTML += `<div class="calendar-day"></div>`;
-      }
-      
-      // Add days of month
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const dayAttendance = attendanceData.filter(a => 
-          a.rollNumber === student.rollNumber && 
-          a.date === dateStr
-        );
-        
-        let status = '';
-        let dayClass = '';
-        
-        if (dayAttendance.length > 0) {
-          const present = dayAttendance.some(a => a.status === 'Present');
-          status = present ? 'Present' : 'Absent';
-          dayClass = present ? 'present' : 'absent';
-        }
-        
-        // Mark weekends/holidays (sample - would come from academic calendar)
-        const dayOfWeek = new Date(currentYear, currentMonth, day).getDay();
-        if (dayOfWeek === 0 || dayOfWeek === 6) {
-          dayClass = 'holiday';
-          status = 'Holiday';
-        }
-        
-        // Highlight current day
-        if (day === currentDay) {
-          dayClass += ' current-day';
-        }
-        
-        calendar.innerHTML += `
-          <div class="calendar-day ${dayClass}">
-            <div class="day-number">${day}</div>
-            <div class="attendance-status">${status}</div>
-          </div>
-        `;
-      }
-    }
-    
-    // Check for alerts (low attendance, today's absence)
-    function checkAlerts(student) {
-      const attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || [];
-      const today = new Date().toISOString().split('T')[0];
-      
-      // Check if absent today
-      const absentToday = attendanceData.some(a => 
-        a.rollNumber === student.rollNumber && 
-        a.status === 'Absent' && 
-        a.date === today
+
+    function checkAbsenceToday() {
+      const allAttendance = AMS.getAttendance();
+      const todayStr = new Date().toISOString().split('T')[0];
+      const absentToday = allAttendance.some(a => 
+        a.rollNumber === currentStudent.rollNumber && 
+        a.date === todayStr && 
+        a.status === 'Absent'
       );
-      
-      document.getElementById('absentTodayAlert').style.display = absentToday ? 'block' : 'none';
+
+      document.getElementById('parentAbsentTodayAlert').style.display = absentToday ? 'flex' : 'none';
     }
-    
-    // Request meeting with faculty
-    function requestMeeting() {
-      const studentName = document.getElementById('studentName').textContent;
-      const reason = prompt(`Enter reason for requesting meeting about ${studentName}:`);
-      if (reason) {
-        alert(`Meeting request submitted for ${studentName}. Reason: ${reason}\nFaculty will contact you shortly.`);
+
+    function changeMonth(delta) {
+      currentCalDate.setMonth(currentCalDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('parentCalendarGrid');
+      grid.innerHTML = '';
+
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const year = currentCalDate.getFullYear();
+      const month = currentCalDate.getMonth();
+
+      document.getElementById('calendarTitle').textContent = `Monthly Attendance: ${monthNames[month]} ${year}`;
+
+      // Calendar Headers
+      const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      dayHeaders.forEach(day => {
+        const dDiv = document.createElement('div');
+        dDiv.className = 'cal-head';
+        dDiv.textContent = day;
+        grid.appendChild(dDiv);
+      });
+
+      const firstDayIdx = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+
+      // Empty lead days
+      for (let i = 0; i < firstDayIdx; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day holiday';
+        grid.appendChild(empty);
+      }
+
+      const allAttendance = AMS.getAttendance();
+      const today = new Date();
+      const todayStr = today.toISOString().split('T')[0];
+
+      for (let day = 1; day <= totalDays; day++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayOfWeek = new Date(year, month, day).getDay();
+        const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+
+        const dayCell = document.createElement('div');
+        dayCell.className = 'cal-day';
+
+        if (dateStr === todayStr) {
+          dayCell.classList.add('today');
+        }
+
+        if (isWeekend) {
+          dayCell.classList.add('holiday');
+          dayCell.innerHTML = `
+            <div class="cal-day-num">${day}</div>
+            <div class="cal-day-tag">Weekend</div>
+          `;
+        } else {
+          // Check student attendance on this date
+          const dayRecords = allAttendance.filter(a => a.rollNumber === currentStudent.rollNumber && a.date === dateStr);
+
+          if (dayRecords.length > 0) {
+            const hasAbsent = dayRecords.some(a => a.status === 'Absent');
+            const hasPresent = dayRecords.some(a => a.status === 'Present');
+
+            if (hasAbsent && !hasPresent) {
+              dayCell.classList.add('absent');
+              dayCell.innerHTML = `
+                <div class="cal-day-num">${day}</div>
+                <div class="cal-day-tag">Absent</div>
+              `;
+            } else if (hasAbsent && hasPresent) {
+              dayCell.classList.add('absent');
+              dayCell.innerHTML = `
+                <div class="cal-day-num">${day}</div>
+                <div class="cal-day-tag">Partial</div>
+              `;
+            } else {
+              dayCell.classList.add('present');
+              dayCell.innerHTML = `
+                <div class="cal-day-num">${day}</div>
+                <div class="cal-day-tag">Present</div>
+              `;
+            }
+          } else {
+            dayCell.innerHTML = `
+              <div class="cal-day-num">${day}</div>
+              <div class="cal-day-tag" style="color: #cbd5e1;">-</div>
+            `;
+          }
+        }
+
+        grid.appendChild(dayCell);
       }
     }
-    
-    // Acknowledge alerts
-    function acknowledgeAlerts() {
-      document.getElementById('lowAttendanceAlert').style.display = 'none';
-      document.getElementById('absentTodayAlert').style.display = 'none';
-      alert('Alerts acknowledged. Thank you for your attention.');
+
+    function openMeetingModal() {
+      document.getElementById('meetingModal').classList.add('active');
     }
-    
-    function logout() {
-      alert('Logging out...');
-      window.location.href = 'index.html';
+
+    function closeMeetingModal() {
+      document.getElementById('meetingModal').classList.remove('active');
+    }
+
+    function submitMeetingRequest(e) {
+      e.preventDefault();
+      const course = document.getElementById('meetCourse').value;
+      const reason = document.getElementById('meetReason').value;
+      const notes = document.getElementById('meetNotes').value;
+
+      AMS.addMeetingRequest({
+        parentName: currentStudent.parentName,
+        parentMobile: currentStudent.parentMobile,
+        studentName: currentStudent.name,
+        rollNumber: currentStudent.rollNumber,
+        course,
+        reason: `${reason}${notes ? ' - Note: ' + notes : ''}`
+      });
+
+      closeMeetingModal();
+      AMS.showToast("Meeting request submitted to department faculty successfully!", "success");
+    }
+
+    function acknowledgeAlerts() {
+      document.getElementById('parentLowAlert').style.display = 'none';
+      document.getElementById('parentAbsentTodayAlert').style.display = 'none';
+      AMS.showToast("All active alerts acknowledged.", "info");
     }
   </script>
 </body>
